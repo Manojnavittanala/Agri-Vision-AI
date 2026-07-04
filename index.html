@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriVision AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#scan" aria-label="AgriVision AI home">
+          <span class="brand-mark" aria-hidden="true">⌁</span>
+          <span>
+            <strong>AgriVision AI</strong>
+            <small data-i18n="tagline">Crop disease assistant</small>
+          </span>
+        </a>
+        <nav class="nav-pills" aria-label="Primary navigation">
+          <a href="#scan" class="is-active" data-i18n="navDetect">Detect</a>
+          <a href="#advisory" data-i18n="navAdvisory">Advisory</a>
+          <a href="#weather" data-i18n="navWeather">Weather</a>
+          <a href="#history" data-i18n="navHistory">History</a>
+        </nav>
+        <div class="header-actions">
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+          <button class="icon-button" id="notifyBtn" type="button" aria-label="Notifications">
+            <span aria-hidden="true">!</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="scan">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="eyebrow">Mobile-first crop protection</p>
+            <h1 data-i18n="heroTitle">Detect disease early. Decide with confidence.</h1>
+            <p data-i18n="heroText">
+              Upload a leaf photo, get likely disease matches, clear reasoning, local weather risk, and safe next steps in simple language.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#scanner" data-i18n="scanNow">Scan crop now</a>
+              <a class="secondary-action" href="#chat" data-i18n="askAdvisor">Ask advisor</a>
+            </div>
+          </div>
+          <div class="field-panel" aria-label="Crop health preview">
+            <div class="crop-visual" role="img" aria-label="Illustration of crop leaves being scanned"></div>
+            <div class="scan-reticle" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="scan-grid" id="scanner" aria-label="Disease detection workspace">
+          <article class="scan-card">
+            <div class="section-heading">
+              <p data-i18n="stepOne">Step 1</p>
+              <h2 data-i18n="uploadTitle">Add a crop image</h2>
+            </div>
+            <label class="upload-zone" for="cropImage">
+              <input id="cropImage" type="file" accept="image/*" />
+              <img id="previewImage" alt="" hidden />
+              <span class="upload-icon" aria-hidden="true">▣</span>
+              <strong data-i18n="uploadStrong">Tap to upload leaf photo</strong>
+              <small data-i18n="uploadHelp">Use clear daylight. Include one affected leaf.</small>
+            </label>
+            <div class="field-inputs">
+              <label>
+                <span data-i18n="cropLabel">Crop</span>
+                <select id="cropSelect">
+                  <option value="auto">Auto / not sure</option>
+                  <option value="tomato">Tomato</option>
+                  <option value="chilli">Chilli</option>
+                  <option value="paddy">Paddy</option>
+                  <option value="cotton">Cotton</option>
+                  <option value="maize">Maize</option>
+                  <option value="potato">Potato</option>
+                  <option value="groundnut">Groundnut</option>
+                  <option value="mango">Mango</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="symptomLabel">Visible symptoms</span>
+                <input id="symptomInput" type="text" data-i18n-placeholder="symptomPlaceholder" placeholder="spots, curl, yellowing, wilting..." />
+              </label>
+            </div>
+            <div class="scan-controls">
+              <button class="primary-action" id="analyzeBtn" type="button" data-i18n="analyze">Analyze image</button>
+              <button class="secondary-action" id="cameraBtn" type="button" data-i18n="camera">Live camera</button>
+            </div>
+            <div class="tips">
+              <strong data-i18n="tipsTitle">For better results</strong>
+              <p data-i18n="tipsText">Avoid blurry photos, harsh flash, and mixed crops in one image.</p>
+            </div>
+          </article>
+
+          <article class="result-card" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <p class="eyebrow" data-i18n="latestResult">Latest result</p>
+                <h2 id="diseaseName">Tomato - Early Blight</h2>
+              </div>
+              <span class="risk-badge" id="riskBadge" data-i18n="moderate">Moderate</span>
+            </div>
+            <p id="diagnosisReason" data-i18n="reason">
+              Brown circular spots with yellow rings suggest a fungal leaf disease. Similar marks can also appear after nutrient stress.
+            </p>
+            <div class="metrics">
+              <div>
+                <span data-i18n="confidence">Confidence</span>
+                <strong id="confidenceValue">87%</strong>
+              </div>
+              <div>
+                <span data-i18n="spreadRisk">Spread risk</span>
+                <strong id="spreadValue">52%</strong>
+              </div>
+              <div>
+                <span data-i18n="actionWindow">Action window</span>
+                <strong id="windowValue">48h</strong>
+              </div>
+            </div>
+            <div class="possibilities">
+              <h3 data-i18n="otherMatches">Other possibilities</h3>
+              <ul id="possibilityList">
+                <li><span>Septoria leaf spot</span><meter value="0.31">31%</meter></li>
+                <li><span>Bacterial spot</span><meter value="0.22">22%</meter></li>
+                <li><span>Nutrient stress</span><meter value="0.14">14%</meter></li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="recommendation-grid" id="advisory">
+          <article class="recommend-card">
+            <div class="section-heading">
+              <p data-i18n="stepTwo">Step 2</p>
+              <h2 data-i18n="recommendTitle">Recommendation with reasoning</h2>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Recommendation type">
+              <button class="tab is-active" data-plan="organic" type="button" data-i18n="organic">Organic</button>
+              <button class="tab" data-plan="chemical" type="button" data-i18n="chemical">Chemical</button>
+              <button class="tab" data-plan="prevent" type="button" data-i18n="prevention">Prevention</button>
+            </div>
+            <div class="advice-body" id="adviceBody"></div>
+            <div class="warning">
+              <strong data-i18n="warningTitle">Expert advice required</strong>
+              <p data-i18n="warningText">
+                If more than 20% of the crop is affected, fruit is rotting, or symptoms spread after treatment, contact a local agriculture officer before spraying.
+              </p>
+              <p class="limit-note" data-i18n="limitNote">
+                This front-end demo gives advisory matches from crop and symptom clues. Real image diagnosis needs a trained vision model or expert confirmation.
+              </p>
+            </div>
+          </article>
+
+          <article class="chat-card" id="chat">
+            <div class="section-heading">
+              <p data-i18n="copilot">Copilot</p>
+              <h2 data-i18n="chatTitle">Ask in simple words</h2>
+            </div>
+            <div class="quick-questions">
+              <button type="button" data-question="Can I spray today?" data-i18n="qSpray">Can I spray today?</button>
+              <button type="button" data-question="Is this dangerous for fruit?" data-i18n="qFruit">Is fruit at risk?</button>
+              <button type="button" data-question="Give low-cost treatment" data-i18n="qCost">Low-cost treatment</button>
+            </div>
+            <div class="chat-log" id="chatLog">
+              <div class="message bot" data-i18n="botIntro">
+                Send a symptom or question. I will answer with limits and when to ask an expert.
+              </div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <input id="chatInput" type="text" autocomplete="off" data-i18n-placeholder="chatPlaceholder" placeholder="Example: leaves have yellow spots" />
+              <button type="submit" data-i18n="send">Send</button>
+            </form>
+          </article>
+        </section>
+
+        <section class="weather-history-grid">
+          <article class="weather-card" id="weather">
+            <div class="section-heading">
+              <p data-i18n="locationAware">Location-aware</p>
+              <h2 data-i18n="weatherTitle">Weather guidance</h2>
+            </div>
+            <div class="location-row">
+              <input id="locationInput" type="text" value="Guntur, Andhra Pradesh" aria-label="Farm location" />
+              <button id="weatherBtn" type="button" data-i18n="update">Update</button>
+            </div>
+            <div class="weather-metrics">
+              <div><span data-i18n="humidity">Humidity</span><strong id="humidityValue">82%</strong></div>
+              <div><span data-i18n="rain">Rain chance</span><strong id="rainValue">64%</strong></div>
+              <div><span data-i18n="wind">Wind</span><strong id="windValue">11 km/h</strong></div>
+            </div>
+            <p class="weather-note" id="weatherNote" data-i18n="weatherNote">
+              High humidity and possible rain increase fungal spread. Avoid overhead irrigation and delay spraying during rain or strong wind.
+            </p>
+          </article>
+
+          <article class="history-card" id="history">
+            <div class="section-heading">
+              <p data-i18n="farmRecord">Farm record</p>
+              <h2 data-i18n="historyTitle">Recent scans</h2>
+            </div>
+            <ol class="history-list" id="historyList">
+              <li><span>Tomato - Early Blight</span><small>Today · 87% · Guntur</small></li>
+              <li><span>Chilli - Leaf Curl risk</span><small>Yesterday · advisory chat</small></li>
+              <li><span>Paddy - Healthy</span><small>3 days ago · 91%</small></li>
+            </ol>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
